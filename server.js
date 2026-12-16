@@ -129,13 +129,15 @@ async function handleApi(req, res, pathname) {
   }
 }
 
-const server = http.createServer((req, res) => {
+function handleRequest(req, res) {
   const urlObj = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   if (urlObj.pathname.startsWith("/api/")) {
     return handleApi(req, res, urlObj.pathname);
   }
   return serveStatic(urlObj.pathname, res);
-});
+}
+
+const server = http.createServer(handleRequest);
 
 if (require.main === module) {
   server.listen(PORT, () => {
@@ -143,4 +145,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server };
+module.exports = { server, handleRequest };

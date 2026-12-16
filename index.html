@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paytm Suraksha Saathi — Trust-First, Voice-First BFSI for Gig Workers</title>
+  <style>
+    :root {
+      --navy: #002970;
+      --navy-dark: #001b4d;
+      --cyan: #00baf2;
+      --cyan-soft: #e6f8fe;
+      --bg: #eef3fa;
+      --surface: #ffffff;
+      --surface-alt: #f6f9fd;
+      --border: #d8e2f0;
+      --text: #0f213d;
+      --muted: #5a6d8a;
+      --green: #18794e;
+      --green-bg: #eaf7f0;
+      --amber: #b25e00;
+      --amber-bg: #fff5e5;
+      --red: #c62828;
+      --red-bg: #fdecec;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #dbe6f6 0%, #eef3fa 55%, #e2eef9 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 12px 32px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 41, 112, 0.18);
+      border: 1px solid rgba(0, 41, 112, 0.08);
+      display: flex;
+      flex-direction: column;
+      min-height: 780px;
+      max-height: 92vh;
+    }
+
+    .disclaimer {
+      background: #081c3f;
+      color: #a9c7f5;
+      font-size: 11px;
+      text-align: center;
+      padding: 5px 10px;
+      letter-spacing: 0.2px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #053b96 100%);
+      color: #fff;
+      padding: 14px 16px 12px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(0, 186, 242, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: #9ce4fc;
+      margin-top: 2px;
+    }
+
+    .trust-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(156, 228, 252, 0.35);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .lang-bar button {
+      flex: 1;
+      padding: 6px 4px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #dbeafe;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .lang-bar button.active {
+      background: var(--cyan);
+      color: var(--navy-dark);
+      border-color: var(--cyan);
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface-alt);
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 6px 6px 8px;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-btn span.ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: var(--cyan-soft);
+      color: var(--navy);
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: 4px;
+      right: 18px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      box-shadow: 0 2px 8px rgba(15, 33, 61, 0.04);
+    }
+
+    button.card-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    button.card-btn:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .muted {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .tag-red { background: var(--red-bg); color: var(--red); }
+    .tag-amber { background: var(--amber-bg); color: var(--amber); }
+    .tag-green { background: var(--green-bg); color: var(--green); }
+    .tag-blue { background: var(--cyan-soft); color: var(--navy); }
+
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover { background: #03358d; }
+    .btn.cyan { background: var(--cyan); color: var(--navy-dark); }
+    .btn.cyan:hover { background: #00a9dc; }
+    .btn.ghost { background: #e8eff9; color: var(--navy); }
+    .btn.ghost:hover { background: #dce7f7; }
+    .btn.danger { background: var(--red); color: #fff; }
+    .btn.sm { padding: 8px 12px; font-size: 12.5px; border-radius: 10px; }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .row > * { flex: 1; }
+
+    .verdict {
+      border-radius: 18px;
+      padding: 16px;
+      color: #fff;
+      line-height: 1.45;
+    }
+
+    .verdict .v-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verdict.stop { background: linear-gradient(135deg, #b71c1c, #d32f2f); }
+    .verdict.careful { background: linear-gradient(135deg, #9a5200, #c66f00); }
+    .verdict.safe { background: linear-gradient(135deg, #13633f, #1b8756); }
+
+    textarea, input[type="text"], input[type="number"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    textarea:focus, input:focus {
+      border-color: var(--cyan);
+    }
+
+    textarea { height: 92px; resize: vertical; }
+
+    ul.flags { padding-left: 18px; margin-top: 6px; }
+    ul.flags li { margin-bottom: 4px; font-size: 13px; }
+
+    pre.draft {
+      white-space: pre-wrap;
+      background: #f4f7fc;
+      border: 1px dashed #b9cae3;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #162a4c;
+    }
+
+    /* Chat UI */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .bubble {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      position: relative;
+    }
+
+    .bubble.bot {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--navy);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .speak-mini {
+      margin-top: 6px;
+      border: 0;
+      background: var(--cyan-soft);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid #b8d7f5;
+      background: #fff;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip:hover { background: var(--cyan-soft); }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .mic-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--cyan);
+      color: var(--navy-dark);
+      font-size: 18px;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .mic-btn.listening {
+      background: var(--red);
+      color: #fff;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    /* Gig Bundle Cards */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pillar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pillar .amt {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .switch {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: #cbd6e8;
+      position: relative;
+      cursor: pointer;
+      border: 0;
+      flex: none;
+      transition: 0.2s;
+    }
+
+    .switch.on { background: var(--green); }
+    .switch::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 3px;
+      transition: 0.2s;
+    }
+    .switch.on::after { left: 23px; }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .t-step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .t-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #cbd6e8;
+      margin-top: 2px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .t-step.done .t-dot { background: var(--green); }
+    .t-step.active .t-dot { background: var(--cyan); color: var(--navy-dark); }
+
+    .score-ring {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #002970, #0645ad);
+      color: #fff;
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+
+    .score-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="disclaimer" id="disclaimerBar"></div>
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <div class="logo-badge">₹✓</div>
+          <div>
+            <h1>Paytm Suraksha Saathi</h1>
+            <p id="subTitle"></p>
+          </div>
+        </div>
+        <button class="trust-pill" onclick="switchTab('trust')" id="trustBadge"></button>
+      </div>
+      <div class="lang-bar" id="langBar"></div>
+    </header>
+
+    <main id="mainView"></main>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+  </div>
+
+  <script>
+    // Multilingual strings (English, Hindi, Marathi, Tamil)
+    const I18N = {
+      en: {
+        disclaimer: "Hackathon concept prototype · Simulated data · Not an official Paytm app",
+        sub: "Trust Shield · Voice Saathi · Gig BFSI",
+        trustPill: "🛡️ Trust 96/100",
+        tabs: { trust: "Shield", chat: "Saathi Voice", gig: "Gig Pack", cases: "Grievance" },
+        homeTitle: "Pre-PIN Scam Shield",
+        homeSub: "Every payment is checked before you enter your UPI PIN.",
+        scenarios: [
+          { id: "scam_kyc", title: "“KYC expired, pay ₹5,000 now”", sub: "+91 90000 00000 · Flagged scam pattern", tag: "HIGH RISK", tagCls: "tag-red" },
+          { id: "scam_qr", title: "“Scan QR to receive ₹1,200 refund”", sub: "Unknown Collect Request · Delivery scam", tag: "CAREFUL", tagCls: "tag-amber" },
+          { id: "safe_kirana", title: "Sharma Kirana Store · ₹240", sub: "Verified Paytm Merchant · 4.9★ Trust", tag: "SAFE", tagCls: "tag-green" }
+        ],
+        scanMsgBtn: "🔍 Scan suspicious SMS / WhatsApp / Call",
+        proceedPay: "Proceed to Pay",
+        back: "← Back",
+        listen: "🔊 Listen",
+        stop: "STOP — Likely Scam",
+        careful: "CAREFUL — Verify First",
+        safe: "SAFE — Verified Payee",
+        rStop: "This payee/pattern is flagged for KYC or impersonation fraud. Never pay to 'unblock' an account.",
+        rCare: "You never need to enter a UPI PIN or scan a QR code to RECEIVE money. Decline if someone is rushing you.",
+        rSafe: "Verified merchant with clean history. Still confirm the store name before entering PIN.",
+        cancelPay: "Cancel Payment & Stay Safe",
+        alreadyPaid: "I Already Paid — Recover Now",
+        savedTitle: "Payment Blocked!",
+        savedBody: "stays safe in your bank account. Scam pattern reported to Suraksha Network.",
+        msgTitle: "Message & Link Scam Scanner",
+        msgHint: "Paste any SMS, WhatsApp forward, or call script:",
+        msgBtn: "Analyse for Red Flags",
+        chatWelcome: "Namaste! I am Suraksha Saathi. Speak or tap below in your language — no forms needed.",
+        chatPlaceholder: "Type or tap mic to speak...",
+        send: "Send",
+        gigTitle: "Suraksha Gig Pack (Delivery & Ride Partners)",
+        gigSub: "One BFSI bundle built around daily earnings — no CIBIL score needed.",
+        casesTitle: "Grievance & 1930 Recovery Hub",
+        casesSub: "Visible trust: 1-tap complaint draft, NPCI dispute & live SLA tracking."
+      },
+      hi: {
+        disclaimer: "हैकाथॉन कॉन्सेप्ट डेमो · सिम्युलेटेड डेटा · आधिकारिक Paytm ऐप नहीं",
+        sub: "ट्रस्ट शील्ड · वॉइस साथी · गिग BFSI",
+        trustPill: "🛡️ ट्रस्ट 96/100",
+        tabs: { trust: "सुरक्षा", chat: "वॉइस साथी", gig: "गिग पैक", cases: "शिकायत" },
+        homeTitle: "पिन से पहले फ्रॉड जांच",
+        homeSub: "UPI पिन डालने से पहले हर पेमेंट की सुरक्षा जांच।",
+        scenarios: [
+          { id: "scam_kyc", title: "“KYC खत्म, अभी ₹5,000 भेजें”", sub: "+91 90000 00000 · फ्रॉड के संकेत", tag: "खतरा", tagCls: "tag-red" },
+          { id: "scam_qr", title: "“₹1,200 रिफंड पाने के लिए QR स्कैन करें”", sub: "अंजान कलेक्ट रिक्वेस्ट · डिलीवरी स्कैम", tag: "सावधान", tagCls: "tag-amber" },
+          { id: "safe_kirana", title: "शर्मा किराना स्टोर · ₹240", sub: "वेरिफाइड मर्चेंट · 4.9★ भरोसा", tag: "सुरक्षित", tagCls: "tag-green" }
+        ],
+        scanMsgBtn: "🔍 संदिग्ध SMS / WhatsApp मैसेज जांचें",
+        proceedPay: "पेमेंट के लिए आगे बढ़ें",
+        back: "← वापस",
+        listen: "🔊 सुनें",
+        stop: "रुकिए — फ्रॉड का खतरा",
+        careful: "सावधान — पहले जांचें",
+        safe: "सुरक्षित — वेरिफाइड मर्चेंट",
+        rStop: "यह नंबर KYC धोखाधड़ी के लिए चिह्नित है। खाता चालू रखने के नाम पर कभी पैसे न भेजें।",
+        rCare: "पैसे पाने के लिए कभी UPI पिन नहीं डालना होता और न QR स्कैन करना होता है।",
+        rSafe: "यह वेरिफाइड मर्चेंट है। फिर भी पिन डालने से पहले नाम जरूर जांच लें।",
+        cancelPay: "पेमेंट रद्द करें (सुरक्षित रहें)",
+        alreadyPaid: "मैं पैसे भेज चुका हूँ — मदद लें",
+        savedTitle: "पेमेंट रोक दिया गया!",
+        savedBody: "आपके खाते में सुरक्षित हैं। फ्रॉड नेटवर्क को रिपोर्ट भेजा गया।",
+        msgTitle: "मैसेज और लिंक स्कैम स्कैनर",
+        msgHint: "कोई भी संदिग्ध SMS या WhatsApp मैसेज यहाँ डालें:",
+        msgBtn: "खतरे के संकेत जांचें",
+        chatWelcome: "नमस्ते! मैं सुरक्षा साथी हूँ। अपनी भाषा में बोलें या नीचे विकल्प चुनें — कोई फॉर्म नहीं भरना।",
+        chatPlaceholder: "लिखें या माइक दबाकर बोलें...",
+        send: "भेजें",
+        gigTitle: "सुरक्षा गिग पैक (डिलीवरी व राइड पार्टनर्स)",
+        gigSub: "रोज़ की कमाई के हिसाब से पेमेंट, क्रेडिट, बीमा और बचत।",
+        casesTitle: "शिकायत और 1930 रिकवरी हब",
+        casesSub: "1-टैप शिकायत ड्राफ्ट, बैंक फ्रीज़ और लाइव स्टेटस ट्रैकिंग।"
+      },
+      mr: {
+        disclaimer: "हॅकेथॉन कॉन्सेप्ट डेमो · सिम्युलेटेड डेटा · अधिकृत Paytm अ‍ॅप नाही",
+        sub: "ट्रस्ट शील्ड · व्हॉइस साथी · गिग BFSI",
+        trustPill: "🛡️ ट्रस्ट 96/100",
+        tabs: { trust: "सुरक्षा", chat: "व्हॉइस साथी", gig: "गिग पॅक", cases: "तक्रार" },
+        homeTitle: "UPI पिन आधी फ्रॉड तपासणी",
+        homeSub: "पिन टाकण्यापूर्वी प्रत्येक पेमेंटची सुरक्षितता तपासली जाते.",
+        scenarios: [
+          { id: "scam_kyc", title: "“KYC संपले, लगेच ₹5,000 भरा”", sub: "+91 90000 00000 · फसवणुकीचा धोका", tag: "धोका", tagCls: "tag-red" },
+          { id: "scam_qr", title: "“₹1,200 रिफंडसाठी QR स्कॅन करा”", sub: "अनोळखी रिक्वेस्ट · डिलिव्हरी स्कॅम", tag: "सावधान", tagCls: "tag-amber" },
+          { id: "safe_kirana", title: "शर्मा किराणा स्टोअर · ₹240", sub: "व्हेरिफाइड मर्चंट · 4.9★ विश्वास", tag: "सुरक्षित", tagCls: "tag-green" }
+        ],
+        scanMsgBtn: "🔍 संशयास्पद SMS / WhatsApp तपासा",
+        proceedPay: "पेमेंट पुढे करा",
+        back: "← मागे",
+        listen: "🔊 ऐका",
+        stop: "थांबा — फसवणुकीचा धोका",
+        careful: "सावधान — खात्री करा",
+        safe: "सुरक्षित — व्हेरिफाइड दुकान",
+        rStop: "हा नंबर KYC फसवणुकीसाठी नोंदवलेला आहे. खाते वाचवण्यासाठी कधीही पैसे पाठवू नका.",
+        rCare: "पैसे मिळवण्यासाठी कधीही UPI पिन किंवा QR स्कॅन करावा लागत नाही.",
+        rSafe: "हे व्हेरिफाइड दुकान आहे. तरीही पिन टाकण्यापूर्वी नाव तपासा.",
+        cancelPay: "पेमेंट रद्द करा",
+        alreadyPaid: "मी पैसे पाठवले आहेत — मदत घ्या",
+        savedTitle: "पेमेंट थांबवले!",
+        savedBody: "तुमच्या खात्यात सुरक्षित आहेत.",
+        msgTitle: "मेसेज व लिंक स्कॅन",
+        msgHint: "संशयास्पद मेसेज येथे पेस्ट करा:",
+        msgBtn: "धोक्याची चिन्हे तपासा",
+        chatWelcome: "नमस्कार! मी सुरक्षा साथी आहे. तुमच्या भाषेत बोला किंवा खालील पर्याय निवडा.",
+        chatPlaceholder: "टाईप करा किंवा माइक दाबा...",
+        send: "पाठवा",
+        gigTitle: "सुरक्षा गिग पॅक (डिलिव्हरी पार्टनर्स)",
+        gigSub: "दररोजच्या कमाईवर आधारित पेमेंट, कर्ज, विमा आणि बचत.",
+        casesTitle: "तक्रार व 1930 रिकव्हरी हब",
+        casesSub: "1-टॅप तक्रार ड्राफ्ट आणि थेट ट्रॅकिंग."
+      },
+      ta: {
+        disclaimer: "ஹேக்கத்தான் முன்மாதிரி · மாதிரி தரவு · அதிகாரப்பூர்வ Paytm செயலி அல்ல",
+        sub: "நம்பிக்கை கவசம் · குரல் தோழன் · கிக் BFSI",
+        trustPill: "🛡️ நம்பிக்கை 96/100",
+        tabs: { trust: "கவசம்", chat: "குரல் தோழன்", gig: "கிக் பேக்", cases: "புகார்" },
+        homeTitle: "UPI PIN-க்கு முன் மோசடி சோதனை",
+        homeSub: "பணம் அனுப்பும் முன் ஒவ்வொரு பரிவர்த்தனையும் சரிபார்க்கப்படும்.",
+        scenarios: [
+          { id: "scam_kyc", title: "“KYC முடிந்தது, உடனே ₹5,000 அனுப்பவும்”", sub: "+91 90000 00000 · மோசடி எச்சரிக்கை", tag: "அபாயம்", tagCls: "tag-red" },
+          { id: "scam_qr", title: "“₹1,200 ரீஃபண்ட் பெற QR ஸ்கேன் செய்யவும்”", sub: "தெரியாத கோரிக்கை · டெலிவரி மோசடி", tag: "கவனம்", tagCls: "tag-amber" },
+          { id: "safe_kirana", title: "சர்மா மளிகை கடை · ₹240", sub: "சரிபார்க்கப்பட்ட கடை · 4.9★", tag: "பாதுகாப்பு", tagCls: "tag-green" }
+        ],
+        scanMsgBtn: "🔍 சந்தேக SMS / WhatsApp சரிபார்க்கவும்",
+        proceedPay: "பணம் செலுத்த தொடரவும்",
+        back: "← பின்",
+        listen: "🔊 கேட்கவும்",
+        stop: "நிறுத்துங்கள் — மோசடி அபாயம்",
+        careful: "கவனம் — சரிபார்க்கவும்",
+        safe: "பாதுகாப்பானது",
+        rStop: "இந்த எண் KYC மோசடிக்காக குறிக்கப்பட்டுள்ளது. கணக்கை திறக்க பணம் அனுப்பாதீர்கள்.",
+        rCare: "பணம் பெற UPI PIN உள்ளிடவோ QR ஸ்கேன் செய்யவோ தேவையில்லை.",
+        rSafe: "சரிபார்க்கப்பட்ட கடை. PIN உள்ளிடும் முன் பெயரை உறுதி செய்யவும்.",
+        cancelPay: "பரிவர்த்தனையை ரத்து செய்",
+        alreadyPaid: "நான் பணம் அனுப்பிவிட்டேன்",
+        savedTitle: "பணம் தடுக்கப்பட்டது!",
+        savedBody: "உங்கள் வங்கி கணக்கில் பாதுகாப்பாக உள்ளது.",
+        msgTitle: "செய்தி & இணைப்பு சோதனை",
+        msgHint: "சந்தேக செய்தியை இங்கே ஒட்டவும்:",
+        msgBtn: "அபாய அறிகுறிகளை சோதனை செய்",
+        chatWelcome: "வணக்கம்! நான் சுரக்ஷா சாத்தி. உங்கள் மொழியில் பேசுங்கள் அல்லது கீழே தட்டவும்.",
+        chatPlaceholder: "தட்டச்சு செய்யவும் அல்லது பேசவும்...",
+        send: "அனுப்பு",
+        gigTitle: "சுரக்ஷா கிக் பேக் (டெலிவரி பார்ட்னர்கள்)",
+        gigSub: "தினசரி வருமானத்திற்கான பணம், கடன், காப்பீடு & சேமிப்பு.",
+        casesTitle: "புகார் & 1930 மீட்பு மையம்",
+        casesSub: "1-தட்டு புகார் மற்றும் நேரடி கண்காணிப்பு."
+      }
+    };
+
+    const RED_FLAG_RULES = [
+      [/kyc|aadhaar|pan\s*update|verify\s*account/i, "Asks for payment or action in the name of KYC / Aadhaar"],
+      [/urgent|immediately|block|expire|suspend|turant|तुरंत|लगेच|உடனே/i, "Creates artificial urgency or fear of account block"],
+      [/otp|pin\b|cvv|mpin/i, "Requests confidential OTP, UPI PIN, or CVV"],
+      [/https?:\/\/|www\.|\.xyz|bit\.ly|tinyurl|\.apk/i, "Contains an unverified external link or APK download"],
+      [/qr|scan\s*to\s*receive|refund|cashback|lottery|prize/i, "Tricks user into scanning QR / entering PIN to 'receive' money"]
+    ];
+
+    const state = {
+      lang: "en",
+      tab: "trust",
+      trustView: "home", // home | pay | verdict | cancelled | scanner | scanResult
+      selectedScenario: null,
+      msgText: "Your KYC has expired! Pay Rs 5000 urgently or Paytm account will be blocked. Click http://kyc-update.xyz",
+      scanHits: [],
+      // Conversational Saathi state
+      messages: [],
+      listening: false,
+      // Gig Bundle state
+      shiftCoverOn: true,
+      dailyEarning: 1150,
+      autoSavePct: 5,
+      gullakBalance: 4280,
+      creditUsed: 0,
+      creditLimit: 8000,
+      // Grievance state
+      caseStep: 1,
+      activeAmount: 5000,
+      activePayee: "+91 90000 00000",
+      utr: "431982004512"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function speak(text) {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const map = { en: "en-IN", hi: "hi-IN", mr: "mr-IN", ta: "ta-IN" };
+      u.lang = map[state.lang] || "en-IN";
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
+    }
+
+    function initChat() {
+      state.messages = [
+        { from: "bot", text: I18N[state.lang].chatWelcome }
+      ];
+    }
+
+    function switchLang(l) {
+      state.lang = l;
+      initChat();
+      render();
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      if (tab === "trust") state.trustView = "home";
+      render();
+    }
+
+    function openScenario(id) {
+      state.selectedScenario = I18N[state.lang].scenarios.find((s) => s.id === id);
+      state.trustView = "pay";
+      render();
+    }
+
+    function runMessageScan() {
+      const box = $("scanTextarea");
+      if (box) state.msgText = box.value;
+      state.scanHits = RED_FLAG_RULES.filter((r) => r[0].test(state.msgText)).map((r) => r[1]);
+      state.trustView = "scanResult";
+      render();
+    }
+
+    function startRecover(amount, payee) {
+      state.activeAmount = amount || 5000;
+      state.activePayee = payee || "+91 90000 00000";
+      state.caseStep = 1;
+      state.tab = "cases";
+      render();
+    }
+
+    function handleChatAction(promptText, replyText, speakOut = true) {
+      state.messages.push({ from: "user", text: promptText });
+      state.messages.push({ from: "bot", text: replyText });
+      render();
+      if (speakOut) speak(replyText);
+      const main = $("mainView");
+      setTimeout(() => { main.scrollTop = main.scrollHeight; }, 30);
+    }
+
+    function sendUserChat() {
+      const inp = $("chatInput");
+      if (!inp) return;
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = "";
+      let reply = "";
+      if (/scam|fraud|kyc|paisa|धोखा|फसवणूक|மோசடி|1930/i.test(txt)) {
+        reply = state.lang === "hi"
+          ? "घबराएं नहीं! मैंने आपका 1930 साइबर क्राइम ड्राफ्ट तैयार कर दिया है। 'शिकायत' टैब में जाकर 1-टैप में बैंक फ्रीज़ शुरू करें।"
+          : "Don't panic! I have pre-filled your 1930 Cybercrime & NPCI dispute draft. Open the Grievance tab to freeze the transaction in 1 tap.";
+      } else if (/loan|credit|fuel|repair|उधार|कर्ज|कடன்/i.test(txt)) {
+        reply = state.lang === "hi"
+          ? "आपकी रोज़ की ₹1,150 कमाई के आधार पर ₹8,000 फ्लेक्सी क्रेडिट तैयार है। बिना CIBIL के 'गिग पैक' से 1 मिनट में लें।"
+          : "Based on your ₹1,150/day gig earnings, ₹8,000 Flexi Credit is pre-approved (zero CIBIL required). Repay automatically as 5% of daily payouts.";
+      } else if (/claim|accident|insurance|बीमा|विमा|காப்பீடு/i.test(txt)) {
+        reply = state.lang === "hi"
+          ? "आपका ₹9/शिफ्ट सुरक्षा कवर चालू है! किसी भी अस्पताल या फोन नुकसान के लिए बस फोटो भेजें — 4 घंटे में क्लेम सेटल।"
+          : "Your ₹9/shift Accident & Cyber Cover is active! Just upload a photo or voice note here — instant cashless & 4-hour claim SLA.";
+      } else if (/save|gullak|बचत|गुल्लक|சேமிப்பு/i.test(txt)) {
+        reply = state.lang === "hi"
+          ? `आपके ऑटो-गुल्लक में ₹${state.gullakBalance.toLocaleString("en-IN")} सुरक्षित हैं। हर शिफ्ट से 5% अपने-आप जुड़ता है।`
+          : `Your Auto-Gullak has ₹${state.gullakBalance.toLocaleString("en-IN")} saved from daily shift roundups. Instant zero-penalty withdrawal anytime.`;
+      } else {
+        reply = state.lang === "hi"
+          ? "मैं आपकी फ्रॉड जांच, 1930 शिकायत, ₹9 शिफ्ट बीमा, या डेली क्रेडिट में मदद कर सकता हूँ। नीचे दिए बटन दबाएं!"
+          : "I can help with Pre-PIN Scam Checks, 1930 Fraud Recovery, ₹9/Shift Insurance Claims, or Daily-Earning Credit. Try a quick option below!";
+      }
+      handleChatAction(txt, reply, true);
+    }
+
+    function simulateVoiceMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRec) {
+        const rec = new SpeechRec();
+        const map = { en: "en-IN", hi: "hi-IN", mr: "mr-IN", ta: "ta-IN" };
+        rec.lang = map[state.lang] || "en-IN";
+        state.listening = true;
+        render();
+        rec.onresult = (e) => {
+          state.listening = false;
+          const said = e.results[0][0].transcript;
+          $("chatInput").value = said;
+          sendUserChat();
+        };
+        rec.onerror = () => {
+          state.listening = false;
+          render();
+        };
+        rec.start();
+      } else {
+        // Fallback simulation for browsers without Web Speech Recognition
+        const sample = state.lang === "hi"
+          ? "मेरा ₹5,000 KYC फ्रॉड में चला गया, मदद करो"
+          : "Someone asked me to scan QR for ₹1,200 refund, is it safe?";
+        handleChatAction(
+          "🎙️ " + sample,
+          state.lang === "hi"
+            ? "तुरंत रुकें! मैंने 1930 केस ड्राफ्ट तैयार कर दिया है। 'शिकायत' टैब में अभी रिपोर्ट करें।"
+            : "Warning: You never scan a QR or enter PIN to RECEIVE a refund. Decline the request immediately!",
+          true
+        );
+      }
+    }
+
+    function takeCredit(amount) {
+      if (state.creditUsed + amount > state.creditLimit) return;
+      state.creditUsed += amount;
+      render();
+    }
+
+    function addShiftSaving() {
+      const saved = Math.round((state.dailyEarning * state.autoSavePct) / 100);
+      state.gullakBalance += saved;
+      render();
+    }
+
+    function renderTrustTab(t) {
+      if (state.trustView === "home") {
+        return `
+          <div class="score-ring">
+            <div>
+              <div class="muted" style="color:#bfe8ff">Paytm Suraksha Status</div>
+              <div style="font-weight:700;font-size:15px">Pre-PIN Fraud Shield: ON</div>
+              <div class="muted" style="color:#dbeafe">Cyber Cover up to ₹25,000 active</div>
+            </div>
+            <div class="score-num">96%</div>
+          </div>
+          <div>
+            <h2>${t.homeTitle}</h2>
+            <p class="muted">${t.homeSub}</p>
+          </div>
+          ${t.scenarios.map((s) => `
+            <button class="card-btn" onclick="openScenario('${s.id}')">
+              <div>
+                <div style="font-weight:700">${s.title}</div>
+                <div class="muted" style="margin-top:3px">${s.sub}</div>
+              </div>
+              <span class="tag ${s.tagCls}">${s.tag}</span>
+            </button>
+          `).join("")}
+          <button class="btn ghost" onclick="state.trustView='scanner';render()">${t.scanMsgBtn}</button>
+        `;
+      }
+
+      if (state.trustView === "pay" && state.selectedScenario) {
+        const s = state.selectedScenario;
+        const amt = s.id === "scam_kyc" ? "₹5,000" : s.id === "scam_qr" ? "₹1,200" : "₹240";
+        return `
+          <div class="card">
+            <div class="muted">Reviewing payment before UPI PIN</div>
+            <h2 style="margin:6px 0">${s.title}</h2>
+            <div style="font-size:26px;font-weight:800;color:var(--navy)">${amt}</div>
+            <div class="muted" style="margin-top:4px">${s.sub}</div>
+          </div>
+          <button class="btn cyan" onclick="state.trustView='verdict';render()">${t.proceedPay}</button>
+          <button class="btn ghost" onclick="state.trustView='home';render()">${t.back}</button>
+        `;
+      }
+
+      if (state.trustView === "verdict" && state.selectedScenario) {
+        const id = state.selectedScenario.id;
+        const cls = id === "scam_kyc" ? "stop" : id === "scam_qr" ? "careful" : "safe";
+        const title = id === "scam_kyc" ? t.stop : id === "scam_qr" ? t.careful : t.safe;
+        const reason = id === "scam_kyc" ? t.rStop : id === "scam_qr" ? t.rCare : t.rSafe;
+        const amt = id === "scam_kyc" ? 5000 : id === "scam_qr" ? 1200 : 240;
+
+        return `
+          <div class="verdict ${cls}">
+            <div class="v-title">${title}</div>
+            <div>${reason}</div>
+          </div>
+          <button class="btn ghost sm" onclick="speak('${reason.replace(/'/g, "\\'")}')">${t.listen}</button>
+          <div class="card muted">
+            <b>Why Paytm shows this before PIN:</b> Real-time check against NPCI mule-account flags, urgency scripts, and collect-request traps.
+          </div>
+          ${id !== "safe_kirana" ? `
+            <button class="btn" onclick="state.trustView='cancelled';render()">${t.cancelPay}</button>
+            <button class="btn ghost" onclick="startRecover(${amt}, '${state.selectedScenario.sub.split("·")[0].trim()}')">${t.alreadyPaid}</button>
+          ` : `
+            <button class="btn" onclick="state.trustView='home';render()">✓ Complete ₹240 Demo Payment</button>
+          `}
+          <button class="btn ghost" onclick="state.trustView='home';render()">${t.back}</button>
+        `;
+      }
+
+      if (state.trustView === "cancelled") {
+        const amt = state.selectedScenario?.id === "scam_qr" ? "₹1,200" : "₹5,000";
+        return `
+          <div class="verdict safe">
+            <div class="v-title">✓ ${t.savedTitle}</div>
+            <div><b>${amt}</b> ${t.savedBody}</div>
+          </div>
+          <button class="btn" onclick="state.trustView='home';render()">${t.back}</button>
+        `;
+      }
+
+      if (state.trustView === "scanner") {
+        return `
+          <h2>${t.msgTitle}</h2>
+          <div class="card">
+            <div class="muted" style="margin-bottom:6px">${t.msgHint}</div>
+            <textarea id="scanTextarea">${state.msgText}</textarea>
+          </div>
+          <button class="btn cyan" onclick="runMessageScan()">${t.msgBtn}</button>
+          <button class="btn ghost" onclick="state.trustView='home';render()">${t.back}</button>
+        `;
+      }
+
+      if (state.trustView === "scanResult") {
+        const n = state.scanHits.length;
+        const cls = n > 1 ? "stop" : n === 1 ? "careful" : "safe";
+        const title = n > 1 ? t.stop : n === 1 ? t.careful : t.safe;
+        const reason = n > 0 ? t.rStop : t.rSafe;
+        return `
+          <div class="verdict ${cls}">
+            <div class="v-title">${title}</div>
+            <div>${n} red flag(s) detected in message</div>
+          </div>
+          <button class="btn ghost sm" onclick="speak('${reason.replace(/'/g, "\\'")}')">${t.listen}</button>
+          ${n > 0 ? `
+            <div class="card">
+              <b>Detected Red Flags:</b>
+              <ul class="flags">${state.scanHits.map((h) => `<li>${h}</li>`).join("")}</ul>
+            </div>
+            <button class="btn danger" onclick="startRecover(5000, '+91 90000 00000')">${t.alreadyPaid}</button>
+          ` : ""}
+          <button class="btn ghost" onclick="state.trustView='scanner';render()">${t.back}</button>
+        `;
+      }
+      return "";
+    }
+
+    function renderChatTab(t) {
+      const quickFlows = [
+        {
+          label: state.lang === "hi" ? "🚨 मेरे पैसे फ्रॉड में गए" : "🚨 I got scammed (1930)",
+          reply: state.lang === "hi"
+            ? "तुरंत मदद शुरू! आपका UTR और शिकायत ड्राफ्ट तैयार है। 'शिकायत' टैब में जाकर 1930 पर भेजें।"
+            : "Immediate action started! Your UTR & 1930 Cybercrime complaint draft is ready in the Grievance tab. Golden hour recovery increases chances 4x."
+        },
+        {
+          label: state.lang === "hi" ? "🛵 शिफ्ट दुर्घटना क्लेम" : "🛵 Claim Shift Accident Cover",
+          reply: state.lang === "hi"
+            ? "आपका ₹9/शिफ्ट कवर सक्रिय है। बस अस्पताल की रसीद या फोटो भेजें — ₹2,500 तक का तुरंत कैशलेस क्लेम।"
+            : "Your ₹9/shift on-duty cover is active! Upload a photo of your bill or FIR — instant cashless approval up to ₹2,500 within 4 hours."
+        },
+        {
+          label: state.lang === "hi" ? "⚡ ₹2,000 ईंधन/रिपेयर क्रेडिट" : "⚡ Need ₹2,000 EV/Fuel Credit",
+          reply: state.lang === "hi"
+            ? "बिना CIBIL के ₹2,000 तुरंत मिल सकते हैं! यह आपकी रोज़ की कमाई से 5% कटकर चुकता होगा।"
+            : "₹2,000 Instant Fuel/Repair Credit approved based on your daily Paytm payout history. Auto-repaid as 5% of daily earnings — zero hidden fees."
+        },
+        {
+          label: state.lang === "hi" ? "💰 मेरा गुल्लक बैलेंस" : "💰 Check Gullak Savings",
+          reply: state.lang === "hi"
+            ? `आपके गुल्लक में ₹${state.gullakBalance.toLocaleString("en-IN")} हैं। आप कभी भी बिना चार्ज निकाल सकते हैं।`
+            : `You have ₹${state.gullakBalance.toLocaleString("en-IN")} in your Auto-Gullak! +₹58 added from today's shift roundups.`
+        }
+      ];
+
+      return `
+        <div class="card" style="padding:10px 12px;background:#eaf4ff;border-color:#bfd9fa">
+          <b>🗣️ Conversations, Not Screens</b>
+          <div class="muted">Voice & chat BFSI in English, हिन्दी, मराठी, தமிழ்</div>
+        </div>
+        <div class="chat-box">
+          ${state.messages.map((m) => `
+            <div class="bubble ${m.from}">
+              <div>${m.text}</div>
+              ${m.from === "bot" ? `<button class="speak-mini" onclick="speak('${m.text.replace(/'/g, "\\'")}')">${t.listen}</button>` : ""}
+            </div>
+          `).join("")}
+        </div>
+        <div class="chips">
+          ${quickFlows.map((q, idx) => `
+            <button class="chip" onclick="handleChatAction('${q.label.replace(/'/g, "\\'")}', '${q.reply.replace(/'/g, "\\'")}')">${q.label}</button>
+          `).join("")}
+        </div>
+        <div class="chat-input-bar">
+          <button class="mic-btn ${state.listening ? "listening" : ""}" title="Voice input" onclick="simulateVoiceMic()">🎙️</button>
+          <input type="text" id="chatInput" placeholder="${t.chatPlaceholder}" onkeydown="if(event.key==='Enter')sendUserChat()" />
+          <button class="btn sm" style="width:auto;padding:10px 14px" onclick="sendUserChat()">${t.send}</button>
+        </div>
+      `;
+    }
+
+    function renderGigTab(t) {
+      const dailySave = Math.round((state.dailyEarning * state.autoSavePct) / 100);
+      const availCredit = state.creditLimit - state.creditUsed;
+      return `
+        <div>
+          <h2>${t.gigTitle}</h2>
+          <p class="muted">${t.gigSub}</p>
+        </div>
+
+        <div class="card" style="background:linear-gradient(135deg,#002970,#0747a6);color:#fff">
+          <div class="muted" style="color:#9ce4fc">Today's Verified Gig Payout</div>
+          <div style="font-size:26px;font-weight:800;margin:4px 0">₹${state.dailyEarning.toLocaleString("en-IN")}</div>
+          <div class="muted" style="color:#dbeafe">Instant 0-fee settlement · Cashflow Trust Score: 780</div>
+        </div>
+
+        <div class="pillar-grid">
+          <div class="pillar">
+            <span class="tag tag-blue">1. PAYMENTS</span>
+            <div class="amt">0% Fee</div>
+            <div class="muted">Instant family remittance + QR Scam Shield</div>
+          </div>
+          <div class="pillar">
+            <span class="tag tag-green">2. SAVINGS</span>
+            <div class="amt">₹${state.gullakBalance.toLocaleString("en-IN")}</div>
+            <div class="muted">Auto-Gullak (+₹${dailySave}/shift)</div>
+          </div>
+          <div class="pillar">
+            <span class="tag tag-amber">3. CREDIT</span>
+            <div class="amt">₹${availCredit.toLocaleString("en-IN")}</div>
+            <div class="muted">Used: ₹${state.creditUsed.toLocaleString("en-IN")} · 5% daily auto-repay</div>
+          </div>
+          <div class="pillar">
+            <span class="tag tag-red">4. INSURANCE</span>
+            <div class="amt">₹9/shift</div>
+            <div class="muted">${state.shiftCoverOn ? "ACTIVE: ₹2L Accident + ₹25k Cyber" : "PAUSED"}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toggle-row">
+            <div>
+              <h3>Pay-Per-Shift Micro-Insurance</h3>
+              <div class="muted">Auto-deduct ₹9 only on days you work. Covers road accident, phone damage & UPI fraud.</div>
+            </div>
+            <button class="switch ${state.shiftCoverOn ? "on" : ""}" onclick="state.shiftCoverOn=!state.shiftCoverOn;render()"></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Instant Cashflow Credit (Zero CIBIL Needed)</h3>
+          <div class="muted" style="margin:4px 0 8px">Need fuel, EV battery swap, or tyre repair mid-shift?</div>
+          <div class="row">
+            <button class="btn sm cyan" onclick="takeCredit(1000)">+ ₹1,000 Instant</button>
+            <button class="btn sm ghost" onclick="addShiftSaving()">+ Save ₹${dailySave} to Gullak</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCasesTab(t) {
+      const steps = [
+        { title: "1. Evidence & UTR Draft Ready", sla: "Done in 1 tap · Auto-captured" },
+        { title: "2. Reported to 1930 & cybercrime.gov.in", sla: "SLA: Within 15 mins (Golden Hour)" },
+        { title: "3. NPCI / Beneficiary Bank Lien Freeze", sla: "SLA: 2 hours · Priority Gig Shield" },
+        { title: "4. Resolution / Cyber Cover Payout", sla: "SLA: 48 hrs or ₹25,000 Suraksha Cover" }
+      ];
+      const draft = `CYBER FRAUD COMPLAINT DRAFT (SAMPLE)
+UTR / Ref No : ${state.utr}
+Suspect Payee: ${state.activePayee}
+Amount Lost  : ₹${state.activeAmount.toLocaleString("en-IN")}
+Timestamp    : ${new Date().toLocaleString("en-IN")}
+Category     : UPI / KYC Impersonation Scam
+Action Req   : Immediate debit freeze on beneficiary account under MHA 1930 Golden Hour protocol.`;
+
+      return `
+        <div>
+          <h2>${t.casesTitle}</h2>
+          <p class="muted">${t.casesSub}</p>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
+            <b>1-Tap 1930 Complaint Draft</b>
+            <span class="tag tag-red">URGENT</span>
+          </div>
+          <pre class="draft" id="draftBox">${draft}</pre>
+          <div class="row" style="margin-top:8px">
+            <button class="btn sm ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText($('draftBox').textContent);this.textContent='✓ Copied!'">📋 Copy Draft</button>
+            <button class="btn sm danger" onclick="state.caseStep=Math.max(2,state.caseStep);render()">📞 Log 1930 Call</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:8px">Live Grievance & Freeze Tracker</h3>
+          <div class="timeline">
+            ${steps.map((st, idx) => {
+              const num = idx + 1;
+              const cls = num < state.caseStep ? "done" : num === state.caseStep ? "active" : "";
+              return `
+                <div class="t-step ${cls}">
+                  <div class="t-dot">${num < state.caseStep ? "✓" : num}</div>
+                  <div>
+                    <div style="font-weight:700;font-size:13px">${st.title}</div>
+                    <div class="muted">${st.sla}</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          ${state.caseStep < 4 ? `
+            <button class="btn sm cyan" style="margin-top:10px" onclick="state.caseStep++;render()">Simulate Next Bank / NPCI Update →</button>
+          ` : `
+            <div class="tag tag-green" style="margin-top:10px">✓ Case Resolved — Funds Protected</div>
+          `}
+        </div>
+      `;
+    }
+
+    function render() {
+      const t = I18N[state.lang];
+      $("disclaimerBar").textContent = t.disclaimer;
+      $("subTitle").textContent = t.sub;
+      $("trustBadge").textContent = t.trustPill;
+
+      $("langBar").innerHTML = [
+        ["en", "English"],
+        ["hi", "हिन्दी"],
+        ["mr", "मराठी"],
+        ["ta", "தமிழ்"]
+      ].map(([code, label]) =>
+        `<button class="${state.lang === code ? "active" : ""}" onclick="switchLang('${code}')">${label}</button>`
+      ).join("");
+
+      const navItems = [
+        ["trust", "🛡️", t.tabs.trust],
+        ["chat", "🗣️", t.tabs.chat],
+        ["gig", "🛵", t.tabs.gig],
+        ["cases", "📋", t.tabs.cases]
+      ];
+      $("bottomNav").innerHTML = navItems.map(([id, ico, label]) => `
+        <button class="nav-btn ${state.tab === id ? "active" : ""}" onclick="switchTab('${id}')">
+          <span class="ico">${ico}</span>
+          <span>${label}</span>
+          ${id === "cases" && state.caseStep < 4 ? '<span class="badge-dot"></span>' : ""}
+        </button>
+      `).join("");
+
+      const views = {
+        trust: () => renderTrustTab(t),
+        chat: () => renderChatTab(t),
+        gig: () => renderGigTab(t),
+        cases: () => renderCasesTab(t)
+      };
+      $("mainView").innerHTML = views[state.tab]();
+    }
+
+    initChat();
+    render();
+  </script>
+</body>
+</html>

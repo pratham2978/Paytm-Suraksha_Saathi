@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paytm Suraksha Saathi — Trust-First, Voice-First BFSI for Gig Workers</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <div class="disclaimer" id="disclaimerBar"></div>
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <div class="logo-badge">₹✓</div>
+          <div>
+            <h1>Paytm Suraksha Saathi</h1>
+            <p id="subTitle"></p>
+          </div>
+        </div>
+        <button class="trust-pill" onclick="switchTab('trust')" id="trustBadge"></button>
+      </div>
+      <div class="lang-bar" id="langBar"></div>
+    </header>
+
+    <main id="mainView"></main>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+  </div>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

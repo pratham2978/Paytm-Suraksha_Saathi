@@ -1,0 +1,24 @@
+{
+  "name": "paytm-suraksha-saathi",
+  "version": "1.0.0",
+  "description": "Trust-First, Voice-First BFSI Companion for India's Gig Workers (Paytm Hackathon Prototype)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "paytm",
+    "bfsi",
+    "fintech",
+    "fraud-prevention",
+    "gig-workers",
+    "voice-ai",
+    "upi"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

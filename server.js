@@ -30,6 +30,9 @@ function sendJson(res, statusCode, payload) {
 }
 
 function readBody(req) {
+  if (req.body && typeof req.body === "object") {
+    return Promise.resolve(req.body);
+  }
   return new Promise((resolve, reject) => {
     let raw = "";
     req.on("data", (chunk) => {
@@ -145,4 +148,6 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server, handleRequest };
+module.exports = handleRequest;
+module.exports.server = server;
+module.exports.handleRequest = handleRequest;
